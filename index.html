@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Turnos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Sistema de Gestión de Turnos</h1>
+    <p>Reserva de citas y emisión de comprobantes</p>
+  </header>
+
+  <main class="container">
+    <!-- Sección 1: Formulario de carga -->
+    <section class="card">
+      <h2>Nuevo Turno</h2>
+      <form id="turno-form">
+        <div class="form-group">
+          <label for="nombre">Nombre del paciente / cliente</label>
+          <input type="text" id="nombre" placeholder="Ej: Ana García" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dia">Día</label>
+            <input type="date" id="dia" required>
+          </div>
+
+          <div class="form-group">
+            <label for="horario">Horario</label>
+            <select id="horario" required>
+              <option value="">Seleccionar hora...</option>
+              <option value="09:00">09:00 hs</option>
+              <option value="10:00">10:00 hs</option>
+              <option value="11:00">11:00 hs</option>
+              <option value="12:00">12:00 hs</option>
+              <option value="14:00">14:00 hs</option>
+              <option value="15:00">15:00 hs</option>
+              <option value="16:00">16:00 hs</option>
+              <option value="17:00">17:00 hs</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="motivo">Motivo / Especialidad</label>
+          <select id="motivo" required>
+            <option value="">Seleccionar especialidad...</option>
+            <option value="Consulta General">Consulta General</option>
+            <option value="Odontología">Odontología</option>
+            <option value="Dermatología">Dermatología</option>
+            <option value="Kinesiología">Kinesiología</option>
+          </select>
+        </div>
+
+        <!-- Alerta de validación / choque de horario -->
+        <div id="mensaje-alerta" class="alerta oculto"></div>
+
+        <button type="submit" class="btn-primary">Reservar Turno</button>
+      </form>
+    </section>
+
+    <!-- Sección 2: Listado de turnos cargados -->
+    <section class="card">
+      <div class="list-header">
+        <h2>Turnos Agendados</h2>
+        <span id="contador-turnos" class="badge">0 turnos</span>
+      </div>
+      
+      <div id="lista-turnos" class="lista-turnos">
+        <p class="empty-state">No hay turnos registrados todavía.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal para el Comprobante -->
+  <div id="modal-comprobante" class="modal oculto">
+    <div class="modal-content" id="area-impresion">
+      <div class="comprobante-header">
+        <h3>Comprobante de Turno</h3>
+        <span id="comp-codigo" class="codigo">#0000</span>
+      </div>
+      <hr>
+      <div class="comprobante-body">
+        <p><strong>Paciente:</strong> <span id="comp-nombre"></span></p>
+        <p><strong>Fecha:</strong> <span id="comp-dia"></span></p>
+        <p><strong>Horario:</strong> <span id="comp-horario"></span> hs</p>
+        <p><strong>Especialidad:</strong> <span id="comp-motivo"></span></p>
+        <p><strong>Estado:</strong> <span class="estado-confirmado">Confirmado</span></p>
+      </div>
+      <hr>
+      <p class="comprobante-footer">Presentar este comprobante 10 minutos antes del horario asignado.</p>
+      
+      <div class="modal-actions no-print">
+        <button id="btn-imprimir" class="btn-secondary">Imprimir / Guardar PDF</button>
+        <button id="btn-cerrar-modal" class="btn-danger">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
